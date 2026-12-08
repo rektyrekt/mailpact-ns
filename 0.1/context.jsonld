@@ -1,0 +1,40 @@
+{
+  "@context": {
+    "@version": 1.1,
+    "@protected": true,
+    "mp": "https://w3id.org/mailpact/ns/0.1#",
+    "schema": "https://schema.org/",
+    "xsd": "http://www.w3.org/2001/XMLSchema#",
+    "Intent": "mp:Intent",
+    "id": "@id",
+    "mailpact": "mp:version",
+    "type": "mp:intentType",
+    "summary": "schema:description",
+    "from": "mp:from",
+    "to": {
+      "@id": "mp:to",
+      "@container": "@set"
+    },
+    "created": {
+      "@id": "schema:dateCreated",
+      "@type": "xsd:dateTime"
+    },
+    "data": {
+      "@id": "mp:data",
+      "@type": "@json"
+    },
+    "in_reply_to": {
+      "@id": "mp:inReplyTo",
+      "@type": "@id"
+    },
+    "reply_types": {
+      "@id": "mp:replyTypes",
+      "@container": "@set"
+    },
+    "requires": "mp:requires",
+    "expires": {
+      "@id": "schema:expires",
+      "@type": "xsd:dateTime"
+    }
+  }
+}

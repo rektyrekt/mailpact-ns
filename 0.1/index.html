@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mailpact vocabulary 0.1 (draft)</title>
+<link rel="alternate" type="application/ld+json" href="context.jsonld">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem}code{background:#f3f3f3;padding:0 .2em}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:.3em .6em;text-align:left}</style>
+</head>
+<body>
+<h1>Mailpact vocabulary 0.1 <small>(draft placeholder)</small></h1>
+<p>This is the JSON-LD vocabulary for <strong>Mailpact</strong>, an open, royalty-free profile that lets AI agents send email that people and other agents can trust. Every Mailpact intent uses this context:</p>
+<pre><code>"@context": "https://w3id.org/mailpact/ns/0.1"</code></pre>
+<p>Machine-readable context: <a href="context.jsonld">context.jsonld</a>. Receivers may read intents as plain JSON; they must check the <code>@context</code> value exactly and must not fetch any other remote context.</p>
+<h2>Terms</h2>
+<table>
+<tr><th>JSON field</th><th>Maps to</th><th>Meaning</th></tr>
+<tr id="Intent"><td><code>Intent</code></td><td>mp:Intent</td><td>A typed request or statement carried in a Mailpact message</td></tr>
+<tr id="version"><td><code>mailpact</code></td><td>mp:version</td><td>Profile version, e.g. <code>0.1</code></td></tr>
+<tr><td><code>id</code></td><td>@id</td><td>Unique id for the intent (e.g. <code>urn:uuid:…</code>)</td></tr>
+<tr id="intentType"><td><code>type</code></td><td>mp:intentType</td><td>Intent type, e.g. <code>schedule.propose</code></td></tr>
+<tr><td><code>summary</code></td><td>schema:description</td><td>One line a human could read</td></tr>
+<tr id="from"><td><code>from</code></td><td>mp:from</td><td>Sender address; must match the From header</td></tr>
+<tr id="to"><td><code>to</code></td><td>mp:to</td><td>Addresses the intent is meant for</td></tr>
+<tr><td><code>created</code></td><td>schema:dateCreated</td><td>When the intent was made</td></tr>
+<tr id="data"><td><code>data</code></td><td>mp:data (JSON literal)</td><td>Type-specific fields</td></tr>
+<tr id="inReplyTo"><td><code>in_reply_to</code></td><td>mp:inReplyTo</td><td>id of the intent this answers</td></tr>
+<tr id="replyTypes"><td><code>reply_types</code></td><td>mp:replyTypes</td><td>Intent types the sender can handle in a reply</td></tr>
+<tr id="requires"><td><code>requires</code></td><td>mp:requires</td><td><code>none</code> or <code>human-approval</code></td></tr>
+<tr><td><code>expires</code></td><td>schema:expires</td><td>After this time the intent should not be acted on</td></tr>
+</table>
+<p>Prefixes: <code>mp:</code> = <code>https://w3id.org/mailpact/ns/0.1#</code>, <code>schema:</code> = <code>https://schema.org/</code>.</p>
+<p>Status: v0.1 draft. Terms may change before v1.0. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+</body>
+</html>
